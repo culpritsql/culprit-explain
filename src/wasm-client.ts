@@ -1,5 +1,4 @@
 import type {
-  CompareContext,
   CoreError,
   Deadlock,
   Engine,
@@ -12,7 +11,6 @@ import type {
 } from "@culpritsql/plans";
 
 export type {
-  CompareContext,
   CoreError,
   Deadlock,
   Engine,
