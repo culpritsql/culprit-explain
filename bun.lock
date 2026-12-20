@@ -5,7 +5,7 @@
     "": {
       "name": "culprit-explain",
       "dependencies": {
-        "@culpritsql/plan-viewer": "0.8.0",
+        "@culpritsql/plan-viewer": "0.9.0",
         "@culpritsql/plans": "0.7.3",
         "lucide-react": "^1.16.0",
         "react": "^19.2.4",
@@ -60,7 +60,7 @@
 
     "@babel/types": ["@babel/types@7.29.15", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.15", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ=="],
 
-    "@culpritsql/plan-viewer": ["@culpritsql/plan-viewer@0.8.0", "", { "dependencies": { "lucide-react": "1.91.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-axZpIjI8BZEx0Tk/gP+IGi5lZFL4SdQfX5aGz1zA1AyKg+zOL71zQfC0ktugHolstwTRkVrm17ykz3PDv0DFZg=="],
+    "@culpritsql/plan-viewer": ["@culpritsql/plan-viewer@0.9.0", "", { "dependencies": { "lucide-react": "1.91.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-9hKrXqmTZJu1rbwjGhgD9hWPG4GOHA59UjxoqytoGIq8Vsp2c85ApeD2eUeD5L1pzJgUUmfVhBhTjIin3Zfx6w=="],
 
     "@culpritsql/plans": ["@culpritsql/plans@0.7.3", "", {}, "sha512-nlaGPq9JxdNy++1nH2YbB+9RwjAOE9FDKluwXywdJId0D/40SnRQ+mIELiMvRsu38TnMgBDmoUyfbg5fg12eKg=="],
 
