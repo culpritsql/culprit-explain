@@ -1,9 +1,10 @@
 import {
-  bindPlanViewerClipboard,
   DeadlockViewer,
   ExtendedEventsViewer,
   PlanDiffViewer,
   PlanViewer,
+  PlanViewerHostProvider,
+  type PlanViewerClipboardHandler,
 } from "@culpritsql/plan-viewer";
 import type { Deadlock, Engine, ExtendedEventsBatch, Plan, PlanDiff } from "@culpritsql/plans";
 import "@culpritsql/plan-viewer/styles.css";
@@ -294,16 +295,13 @@ export function App({ initialPathname = "/", basePath = import.meta.env.BASE_URL
   const resolvedTheme: "dark" | "light" =
     themePref === "system" ? (systemDark ? "dark" : "light") : themePref;
 
+  const copyViewerText = useCallback<PlanViewerClipboardHandler>(async (text) => {
+    const copied = await copyTextToClipboard(text);
+    showToast(copied ? ui.copied : "Clipboard permission denied");
+    return copied;
+  }, [showToast, ui.copied]);
+
   useEffect(() => {
-    bindPlanViewerClipboard(async (text, label) => {
-      const copied = await copyTextToClipboard(text);
-      if (copied) {
-        showToast(label ? `${ui.copied}: ${label.toLowerCase()}` : ui.copied);
-        return true;
-      }
-      showToast("Clipboard permission denied");
-      return false;
-    });
     setHistoryItems(loadHistory());
 
     const storedTheme = window.localStorage.getItem("culprit-explain:theme");
@@ -326,7 +324,7 @@ export function App({ initialPathname = "/", basePath = import.meta.env.BASE_URL
       mq.removeEventListener("change", onChange);
       document.removeEventListener("mousedown", onDocClick);
     };
-  }, [showToast, ui.copied]);
+  }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -1229,25 +1227,27 @@ export function App({ initialPathname = "/", basePath = import.meta.env.BASE_URL
             </div>
 
             <div className="ex-viewer-frame">
-              {active.kind === "plan" && (
-                <PlanViewer plan={active.plan} title={active.title} theme={resolvedTheme} />
-              )}
-              {active.kind === "compare" && (
-                <PlanDiffViewer
-                  a={active.a}
-                  b={active.b}
-                  diff={active.diff}
-                  nameA={active.nameA}
-                  nameB={active.nameB}
-                  theme={resolvedTheme}
-                />
-              )}
-              {active.kind === "deadlock" && (
-                <DeadlockViewer deadlock={active.deadlocks[active.index]} theme={resolvedTheme} />
-              )}
-              {active.kind === "events" && (
-                <ExtendedEventsViewer batch={active.batch} title={active.title} theme={resolvedTheme} />
-              )}
+              <PlanViewerHostProvider clipboard={copyViewerText}>
+                {active.kind === "plan" && (
+                  <PlanViewer plan={active.plan} title={active.title} theme={resolvedTheme} />
+                )}
+                {active.kind === "compare" && (
+                  <PlanDiffViewer
+                    a={active.a}
+                    b={active.b}
+                    diff={active.diff}
+                    nameA={active.nameA}
+                    nameB={active.nameB}
+                    theme={resolvedTheme}
+                  />
+                )}
+                {active.kind === "deadlock" && (
+                  <DeadlockViewer deadlock={active.deadlocks[active.index]} theme={resolvedTheme} />
+                )}
+                {active.kind === "events" && (
+                  <ExtendedEventsViewer batch={active.batch} title={active.title} theme={resolvedTheme} />
+                )}
+              </PlanViewerHostProvider>
             </div>
 
             <div className="ex-active-eco-strip">
